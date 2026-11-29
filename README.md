@@ -244,6 +244,13 @@ await pack2.async_update_with_retry()
 print(pack2.values["b_soc"], "%")
 ```
 
+A counted pack may not answer at all. On a connection the power station
+shares, read packs with `async_update_with_single_retry()` instead: it
+retries a busy reply or a corrupted reply or dropped connection once, never
+a timeout, and never drops the connection, so a silent pack costs one
+request timeout per poll and the station keeps its link.
+`async_update_with_retry()` retries a timeout twice and then disconnects.
+
 A slot can answer its serial number and zeros for everything else (a
 firmware issue BLUETTI has acknowledged). `pack_is_reporting(values)` tells
 a reporting pack from such a slot; while it is False, treat the pack as
