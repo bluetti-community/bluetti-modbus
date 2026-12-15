@@ -27,7 +27,8 @@ jobs:
         with:
           python-version: "3.13"
 
-      - run: pip install requests
+      # import.py imports the classes it generates, so the package itself too.
+      - run: pip install -e . requests
 
       - run: python import.py
 
