@@ -17,11 +17,12 @@ def test_every_code_has_its_description_and_nothing_else():
 
 def test_codes_sit_at_the_bit_of_their_register():
     # E001 is bit 0 of 50027, E017 bit 0 of 50028, E065 bit 0 of 50031;
-    # E113 is bit 0 of 50023, E129 bit 0 of 50024.
+    # E113 is bit 0 of 50023, E127 bit 14, E129 bit 0 of 50024.
     assert InverterFault.E001 == 1
     assert InverterFault.E017 == 1 << 16
     assert InverterFault.E065 == 1 << 64
     assert InverterWarning.E113 == 1
+    assert InverterWarning.E127 == 1 << 14
     assert InverterWarning.E129 == 1 << 16
 
 
@@ -46,6 +47,14 @@ async def test_a_set_bit_reads_as_its_code():
     assert FAULT_DESCRIPTIONS["E012"] == "Main relay failure"
     warning = values["d_inverter_warning"]
     assert [m.name for m in warning] == ["E114", "E116"]
+
+
+@pytest.mark.asyncio
+async def test_the_grid_not_connected_bit_reads_as_e127():
+    warning = (await _read({50023: 1 << 14}))["d_inverter_warning"]
+
+    assert [m.name for m in warning] == ["E127"]
+    assert WARNING_DESCRIPTIONS["E127"] == "Grid not connected"
 
 
 @pytest.mark.asyncio
