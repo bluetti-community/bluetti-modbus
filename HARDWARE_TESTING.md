@@ -160,6 +160,21 @@ python3 write_probe.py --host <device-ip> --device fp --register 57017 --value 9
 python3 write_probe.py --host <device-ip> --device pa030 --register 57023 --value 2  # Turbo, read back, restore
 ```
 
+**Capturing a test fixture, or logging values next to the app:**
+[`script/raw_capture.py`](script/raw_capture.py) reads the blocks the library polls for a
+profile, one request per block, and retries a block the device answers with exception 4, 5 or 6
+or leaves unanswered. The capture is written in modbus_connection's `load_raw()` format with
+fake serials, so it can be attached to an issue and loaded as a fixture as it is; a report file
+lists each block's result and the decoded values. `--aggregate` also reads the Pack Summary
+block at unit 250 (Balco 260 and Balco 500 only). `--watch` repeats the reads and logs the
+decoded values with the raw current words, for a same-moment comparison with the BLUETTI app.
+Same preparation as above: disable the integration entry and restart Home Assistant first.
+
+```
+uv run raw_capture.py --host <device-ip> --device balco500 --aggregate
+uv run raw_capture.py --host <device-ip> --device balco500 --watch 10 --label charging
+```
+
 ### RS485: never transmit on a bus the device already drives
 
 A device's RS485 port is not necessarily a Modbus slave waiting to be
