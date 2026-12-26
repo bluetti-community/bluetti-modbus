@@ -60,6 +60,12 @@ Notes:
   feed-in switch, the SOC thresholds and the working mode (57020: Custom,
   Self-Consumption or Backup); they confirm at internal addresses 2011,
   2208, 2022, 2023 and 2005. Its grid charging switch stays read-only.
+  Its grid and AC output powers match the app, but 50237 and 50247 carry the
+  inverter's own current, so the grid and AC output currents are left out,
+  as are the battery status, the time estimates, the self-consumption share
+  and the per-unit (`_local`) grid and load values, which it does not serve.
+  The pack summary answers at unit 250, as on the Balco 260
+  ([evidence][ev-balco500]).
 - **EP2000** comes from the same spec and has been read on real units, which
   settled its signed powers, two-part versions and signed pack current. Its
   two MPPTs are reported as PV1 and PV2 (no PV3/PV4), and its pack
@@ -220,7 +226,9 @@ own unit id only `b_v_total` (51002) and `b_c_total` (51003) answer, with the
 same values as at 250; the pack count (51001) and `b_soc_total`,
 `b_soh_total`, `b_status`, `b_time_to_full_total` and `b_time_to_empty_total`
 (51004-51008) always read 0 there. Checked on a one-pack Balco 260 while
-charging and while discharging (firmware ARM 50011.01.12, DSP 50014.01.10):
+charging and while discharging (firmware ARM 50011.01.12, DSP 50014.01.10).
+A Balco 500 answers the same block at 250; its own profile has only
+`b_v_total` and `b_c_total` of it:
 
 ```python
 from bluetti_modbus_lib import aggregate_pack_summary
