@@ -206,6 +206,9 @@ print(result.confirmed_at, result.read_back, result.applied)
   ranges the profile declares, or else the runs its own poll reads) and no
   longer than the device's `max_span`. These devices may not answer a read
   outside them at all.
+- `poll_blocks()` gives the `(address, count)` blocks an update reads, in
+  order, one per request. Each is a read `read_registers()` accepts, so a
+  raw dump can read them one by one and keep the blocks that answer.
 - `write_register()` accepts only the setting registers in
   `WRITABLE_REGISTERS` (57001, 57005, 57009, 57010, 57016, 57017) whose
   field the profile marks writable, within the field's bound or else the
