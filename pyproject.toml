@@ -47,7 +47,9 @@ dependencies = ["modbus-connection>=4.11.1", "probatio>=0.11.4"]
 # it here keeps that true whatever an upstream extra happens to declare.
 cli = ["modbus-connection[tmodbus]>=4.11.1", "tmodbus[async-serial]>=0.6.1"]
 # The previous default backend, still available for anyone who needs it.
-cli-pymodbus = ["modbus-connection[pymodbus]>=4.11.1"]
+# pymodbus below 3.17: modbus-connection 4.12.8's pymodbus backend imports
+# pymodbus.pdu.ExceptionResponse, which pymodbus 3.17.0 no longer has.
+cli-pymodbus = ["modbus-connection[pymodbus]>=4.11.1", "pymodbus<3.17"]
 
 [project.urls]
 Homepage = "https://github.com/bluetti-community/bluetti-modbus"
